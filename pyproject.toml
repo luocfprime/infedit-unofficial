@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infedit"
+version = "0.0.0"
+description = "UNOFFICIAL implementation of Inversion-Free Image Editing with Natural Language (CVPR 2024)"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+]
+
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+# extra dependencies
+[project.optional-dependencies]
+dev = [
+    "sds_2d @ git+https://github.com/fkcptlst/2d-sds.git",
+]
+
+[tool.setuptools]
+packages = ["infedit"]
